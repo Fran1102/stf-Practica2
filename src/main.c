@@ -30,6 +30,8 @@ void app_main(void)
     system_task_t task_votador;
     system_task_t task_monitor;
 
+    system_task_t task_wifi;
+
     RingbufHandle_t rbuf_votador = xRingbufferCreate(BUFFER_SIZE, BUFFER_TYPE);
     RingbufHandle_t rbuf_monitor = xRingbufferCreate(BUFFER_SIZE, BUFFER_TYPE);
 
@@ -72,13 +74,8 @@ void app_main(void)
             }
 
             ESP_LOGI(TAG, "starting sensor task...");
-            system_task_start_in_core(&sys_stf_p1, &task_sensor, TASK_SENSOR, "TASK_SENSOR", TASK_SENSOR_STACK_SIZE, &task_sensor_args, 0, CORE0);
+            system_task_start_in_core(&sys_stf_p1, &task_wifi, TASK_WIFI, "TASK_WIFI", 4096, NULL, 0, CORE0);
 
-            ESP_LOGI(TAG, "starting votador task...");
-            system_task_start_in_core(&sys_stf_p1, &task_votador, TASK_VOTADOR, "TASK_VOTADOR", TASK_VOTADOR_STACK_SIZE, &task_votador_args, 0, CORE0);
-
-            ESP_LOGI(TAG, "starting monitor task...");
-            system_task_start_in_core(&sys_stf_p1, &task_monitor, TASK_MONITOR, "TASK_MONITOR", TASK_MONITOR_STACK_SIZE, &task_monitor_args, 0, CORE1);
 
             SWITCH_ST(&sys_stf_p1, NORMAL_MODE);
             STATE_END();
